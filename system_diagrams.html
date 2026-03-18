@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全自動軟體工程師 v2 — 三框架整合架構</title>
+    <style>
+        :root {
+            --bg: #0d1117; --card: #161b22; --border: #30363d;
+            --text: #c9d1d9; --text-dim: #8b949e; --accent: #58a6ff;
+            --purple: #d2a8ff; --green: #3fb950; --orange: #d29922;
+            --red: #f85149; --cyan: #39d353;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; padding: 2rem; }
+        h1 { color: var(--accent); text-align: center; margin-bottom: 0.5rem; font-size: 1.6rem; }
+        .subtitle { text-align: center; color: var(--text-dim); margin-bottom: 2rem; font-size: 0.9rem; }
+        
+        .tabs { display: flex; gap: 4px; margin-bottom: 1rem; flex-wrap: wrap; }
+        .tab { padding: 8px 16px; border-radius: 6px 6px 0 0; cursor: pointer;
+               background: var(--card); color: var(--text-dim); border: 1px solid var(--border);
+               border-bottom: none; font-size: 0.85rem; transition: all 0.2s; }
+        .tab.active { background: var(--bg); color: var(--accent); border-color: var(--accent); }
+        .tab:hover { color: var(--text); }
+        
+        .panel { display: none; border: 1px solid var(--border); border-radius: 0 8px 8px 8px;
+                 padding: 1.5rem; background: var(--card); min-height: 400px; }
+        .panel.active { display: block; }
+        
+        /* Flow diagram */
+        .flow { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+        .flow-box {
+            padding: 12px 24px; border-radius: 8px; text-align: center;
+            min-width: 280px; font-size: 0.85rem; position: relative;
+        }
+        .flow-arrow { color: var(--text-dim); font-size: 1.2rem; }
+        .flow-evo {
+            border: 2px solid var(--purple); background: rgba(210,168,255,0.08);
+            padding: 1rem; border-radius: 12px; width: 100%; max-width: 600px;
+        }
+        .flow-crew {
+            border: 2px solid var(--accent); background: rgba(88,166,255,0.08);
+            padding: 1rem; border-radius: 10px; width: 100%; max-width: 520px;
+        }
+        .flow-swe {
+            border: 2px solid var(--orange); background: rgba(210,153,34,0.08);
+            padding: 0.8rem; border-radius: 10px; width: 100%; max-width: 520px;
+        }
+        .flow-input { background: var(--card); border: 1px solid var(--accent); color: var(--accent); }
+        .flow-done { background: var(--card); border: 1px solid var(--green); color: var(--green); }
+        
+        .crew-row { display: flex; gap: 0.5rem; justify-content: center; margin: 4px 0; flex-wrap: wrap; }
+        .crew-box {
+            padding: 6px 12px; border-radius: 6px; font-size: 0.78rem;
+            background: rgba(88,166,255,0.15); border: 1px solid var(--accent);
+        }
+        .crew-label { color: var(--accent); font-weight: bold; font-size: 0.8rem; margin: 4px 0; }
+        
+        /* Table */
+        table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        th { background: rgba(88,166,255,0.1); color: var(--accent); text-align: left;
+             padding: 8px; border-bottom: 1px solid var(--border); }
+        td { padding: 8px; border-bottom: 1px solid var(--border); }
+        .badge {
+            padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold;
+        }
+        .badge-evo { background: rgba(210,168,255,0.2); color: var(--purple); }
+        .badge-crew { background: rgba(88,166,255,0.2); color: var(--accent); }
+        .badge-swe { background: rgba(210,153,34,0.2); color: var(--orange); }
+        .badge-agent { background: rgba(63,185,80,0.2); color: var(--green); }
+        
+        /* Sequence */
+        .seq { font-family: monospace; font-size: 0.78rem; line-height: 1.8; }
+        .seq-evo { color: var(--purple); }
+        .seq-crew { color: var(--accent); }
+        .seq-swe { color: var(--orange); }
+        .seq-agent { color: var(--green); }
+        .seq-dim { color: var(--text-dim); }
+        
+        .note { background: rgba(88,166,255,0.08); border-left: 3px solid var(--accent);
+                padding: 0.8rem; margin: 1rem 0; border-radius: 0 6px 6px 0; font-size: 0.82rem; }
+    </style>
+</head>
+<body>
+    <h1>🤖 全自動軟體工程師 v2</h1>
+    <p class="subtitle">三框架整合：EvoAgentX × CrewAI × SWE-Agent</p>
+    
+    <div class="tabs">
+        <div class="tab active" onclick="showTab(0)">📊 三框架架構</div>
+        <div class="tab" onclick="showTab(1)">🔄 完整流程圖</div>
+        <div class="tab" onclick="showTab(2)">🤖 Agent 清單</div>
+        <div class="tab" onclick="showTab(3)">📜 執行序列</div>
+    </div>
+    
+    <!-- Tab 1: 三框架架構 -->
+    <div class="panel active" id="panel-0">
+        <table>
+            <tr>
+                <th>層級</th>
+                <th>框架</th>
+                <th>職責</th>
+                <th>取代的手搓元件</th>
+            </tr>
+            <tr>
+                <td>🧠 外層大腦</td>
+                <td><span class="badge badge-evo">EvoAgentX</span></td>
+                <td>TextGrad Prompt 語義分析 + 自動優化<br>Prompt Memory 歷史學習<br>記憶學習（短/長期）<br>自我演進迴圈</td>
+                <td>PromptRefinerAgent<br>MemoryLearningAgent</td>
+            </tr>
+            <tr>
+                <td>⚙️ 中層引擎</td>
+                <td><span class="badge badge-crew">CrewAI</span></td>
+                <td>3 Crew 團隊協作<br>事件驅動 (Flows)<br>Pydantic 共享狀態<br>失敗回饋迴圈</td>
+                <td>unified_pipeline 手搓串接</td>
+            </tr>
+            <tr>
+                <td>🔧 沙盒除錯</td>
+                <td><span class="badge badge-swe">SWE-Agent</span></td>
+                <td>py_compile 語法測試<br>Bug 定位 (stacktrace)<br>LLM 生成 Patch<br>驗證修復迴圈</td>
+                <td>unified_pipeline._sandbox_loop()</td>
+            </tr>
+        </table>
+        
+        <div class="note">
+            <strong>MetaGPT</strong> 的角色設計理念已融入 <code>role_agents.py</code>（PM/Architect/Developer/QA），<code>metagpt_pipeline.py</code> 作為備用方案保留。
+        </div>
+    </div>
+    
+    <!-- Tab 2: 完整流程圖 -->
+    <div class="panel" id="panel-1">
+        <div class="flow">
+            <div class="flow-box flow-input">📝 使用者輸入需求</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box" style="border:1px solid var(--green); background:rgba(63,185,80,0.08);">
+                🔒 ① 匿名化 — 遮罩敏感資料
+            </div>
+            <div class="flow-arrow">↓</div>
+            
+            <div class="flow-evo">
+                <div style="color:var(--purple); font-weight:bold; margin-bottom:8px;">
+                    🧠 EvoAgentX 自我演進迴圈（最多 3 輪）
+                </div>
+                
+                <div class="flow-box" style="border:1px solid var(--purple); margin:4px auto;">
+                    ② TextGrad — Prompt 語義分析 + 自動優化
+                </div>
+                <div class="flow-box" style="border:1px solid var(--purple); margin:4px auto;">
+                    ③ Prompt Memory — 檢索歷史成功模式
+                </div>
+                <div class="flow-box" style="border:1px solid var(--purple); margin:4px auto;">
+                    ④ 記憶學習 — 長期記憶檢索
+                </div>
+                <div class="flow-arrow">↓</div>
+                
+                <div class="flow-crew">
+                    <div class="crew-label">⚙️ CrewAI Orchestrator — 3 Crew 協作</div>
+                    <div class="crew-row">
+                        <div class="crew-box">Crew 1 (規劃)<br>PM → Architect</div>
+                    </div>
+                    <div class="flow-arrow" style="font-size:0.9rem;">↓</div>
+                    <div class="crew-row">
+                        <div class="crew-box">Crew 2 (開發)<br>PjM → Developer</div>
+                        <div style="color:var(--orange); font-size:0.8rem; align-self:center;">←→</div>
+                        <div class="crew-box" style="border-color:var(--orange);">Crew 3 (品保)<br>QA → Security</div>
+                    </div>
+                    <div style="color:var(--text-dim); font-size:0.75rem; text-align:center;">
+                        失敗 → 帶 Bug 報告回 Crew 2（最多 3 次）
+                    </div>
+                </div>
+                <div class="flow-arrow">↓</div>
+                
+                <div class="flow-swe">
+                    <div style="color:var(--orange); font-weight:bold;">🔧 SWE-Agent Debugger</div>
+                    <div style="font-size:0.78rem; color:var(--text-dim);">
+                        py_compile 語法測試 → 錯誤? → LLM Patch → 驗證（最多 3 次）
+                    </div>
+                </div>
+                <div class="flow-arrow">↓</div>
+                
+                <div class="flow-box" style="border:1px solid var(--purple); margin:4px auto;">
+                    ⑤ Evaluator — 五維評估（completeness/correctness/quality/security/coverage）
+                </div>
+                <div style="color:var(--text-dim); font-size:0.78rem; text-align:center;">
+                    分數 ≥ 0.85 → ✅ 結束 ｜ 分數 < 0.85 → TextGrad 優化 → ↺ 重跑
+                </div>
+            </div>
+            
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box" style="border:1px solid var(--purple); background:rgba(210,168,255,0.08);">
+                🧠 ⑧ 記憶學習 — 存儲成功 Prompt + 經驗
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-box flow-done">✅ ⑨ 完成 — 交付物產出</div>
+        </div>
+    </div>
+    
+    <!-- Tab 3: Agent 清單 -->
+    <div class="panel" id="panel-2">
+        <table>
+            <tr><th>#</th><th>Agent</th><th>框架</th><th>職責</th><th>LLM</th></tr>
+            <tr>
+                <td>1</td><td>TextGrad Engine</td>
+                <td><span class="badge badge-evo">EvoAgentX</span></td>
+                <td>Prompt 語義分析 + 自動優化</td><td>✅ Gemini</td>
+            </tr>
+            <tr>
+                <td>2</td><td>Prompt Memory</td>
+                <td><span class="badge badge-evo">EvoAgentX</span></td>
+                <td>歷史成功 Prompt 學習</td><td>❌ 本地記憶</td>
+            </tr>
+            <tr>
+                <td>3</td><td>PM Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 1</span></td>
+                <td>PRD 產出</td><td>✅ chat_json</td>
+            </tr>
+            <tr>
+                <td>4</td><td>Architect Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 1</span></td>
+                <td>plan.md + architecture.md</td><td>✅ chat×3</td>
+            </tr>
+            <tr>
+                <td>5</td><td>ProjectManager Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 2</span></td>
+                <td>任務拆解 (Sprint Backlog)</td><td>✅ chat_json</td>
+            </tr>
+            <tr>
+                <td>6</td><td>Developer Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 2</span></td>
+                <td>逐檔程式碼生成 + 圖片佔位圖</td><td>✅ generate_code×N</td>
+            </tr>
+            <tr>
+                <td>7</td><td>QA Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 3</span></td>
+                <td>批次程式碼審查 (HIGH only)</td><td>✅ chat_json</td>
+            </tr>
+            <tr>
+                <td>8</td><td>Security Agent</td>
+                <td><span class="badge badge-crew">CrewAI Crew 3</span></td>
+                <td>Giskard 安全掃描</td><td>❌ Giskard</td>
+            </tr>
+            <tr>
+                <td>9</td><td>SWE Debugger</td>
+                <td><span class="badge badge-swe">SWE-Agent</span></td>
+                <td>py_compile + LLM Patch + 驗證</td><td>✅ generate_code</td>
+            </tr>
+            <tr>
+                <td>10</td><td>Evaluator</td>
+                <td><span class="badge badge-evo">EvoAgentX</span></td>
+                <td>五維分數評估</td><td>❌ 規則</td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- Tab 4: 執行序列 -->
+    <div class="panel" id="panel-3">
+        <div class="seq">
+            <span class="seq-dim">User ──────────────────────────────────────</span><br>
+            <span class="seq-dim">  │ [輸入需求]</span><br>
+            <span class="seq-dim">  ▼</span><br>
+            <span class="seq-agent">[Anonymizer]</span> <span class="seq-dim">遮罩敏感資料</span><br>
+            <span class="seq-dim">  ▼</span><br>
+            <span class="seq-evo">╔══ EvoAgentX 演進迴圈 ════════════════════╗</span><br>
+            <span class="seq-evo">║</span> <span class="seq-evo">[TextGrad]</span> <span class="seq-dim">→ LLM 分析 Prompt → 優化</span><br>
+            <span class="seq-evo">║</span> <span class="seq-evo">[Prompt Memory]</span> <span class="seq-dim">→ 歷史成功模式</span><br>
+            <span class="seq-evo">║</span> <span class="seq-evo">[記憶學習]</span> <span class="seq-dim">→ 長期記憶檢索</span><br>
+            <span class="seq-evo">║</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">┌── CrewAI 3 Crew ───────────────────┐</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[PM Agent]</span> <span class="seq-dim">→ PRD</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[Architect]</span> <span class="seq-dim">→ plan.md + architecture.md</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[PjM Agent]</span> <span class="seq-dim">→ Sprint Backlog</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[Developer]</span> <span class="seq-dim">→ 程式碼生成</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[QA Agent]</span> <span class="seq-dim">→ HIGH Bug? → ↺ Developer</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">│</span> <span class="seq-agent">[Security]</span> <span class="seq-dim">→ 漏洞? → ↺ Developer</span><br>
+            <span class="seq-evo">║</span> <span class="seq-crew">└──────────────────────────────────────┘</span><br>
+            <span class="seq-evo">║</span><br>
+            <span class="seq-evo">║</span> <span class="seq-swe">┌── SWE-Agent ─────────────────────────┐</span><br>
+            <span class="seq-evo">║</span> <span class="seq-swe">│</span> <span class="seq-dim">py_compile → 錯誤? → LLM Patch → 驗證</span><br>
+            <span class="seq-evo">║</span> <span class="seq-swe">└──────────────────────────────────────┘</span><br>
+            <span class="seq-evo">║</span><br>
+            <span class="seq-evo">║</span> <span class="seq-evo">[Evaluator]</span> <span class="seq-dim">→ 五維分數</span><br>
+            <span class="seq-evo">║</span> <span class="seq-dim">  分數 ≥ 0.85 → ✅ 結束</span><br>
+            <span class="seq-evo">║</span> <span class="seq-dim">  分數 < 0.85 → TextGrad 優化 → ↺ 重跑</span><br>
+            <span class="seq-evo">╚═══════════════════════════════════════════╝</span><br>
+            <span class="seq-dim">  ▼</span><br>
+            <span class="seq-evo">[記憶學習]</span> <span class="seq-dim">→ 存入長期記憶</span><br>
+            <span class="seq-dim">  ▼</span><br>
+            <span class="seq-agent">✅ 完成 → 交付物</span>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(idx) {
+            document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+            document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# =========================================================
+# 全自動軟體工程師專案 (Fully Automated Software Engineer)
+# Python 環境: Python 3.12+
+# =========================================================
+
+# ── 1. 核心 LLM 與 API ──
+google-genai                # Gemini API 客戶端 (core/llm_client.py)
+python-dotenv               # .env 環境變數載入 (ui_app.py, core/llm_client.py)
+
+# ── 2. 資料模型與設定 ──
+pydantic>=2.0               # 資料模型驗證 (全專案 BaseModel)
+pyyaml                      # YAML 設定檔解析 (core/dag_router.py)
+
+# ── 3. CLI 與 Web UI ──
+rich                        # 終端美化 (全專案 Console 輸出)
+streamlit                   # Web UI (ui_app.py)
+
+# ── 4. 工具與網路 ──
+requests                    # HTTP 客戶端 (toolkits/base_tools.py, toolkits/scraping_tools.py)
+Pillow                      # 圖片生成 — 佔位圖 (agents/role_agents.py)

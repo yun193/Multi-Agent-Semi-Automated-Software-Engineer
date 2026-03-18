@@ -1,0 +1,49 @@
+# ══════════════════════════════════════════
+# 全自動軟體工程師 v2 — .gitignore
+# ══════════════════════════════════════════
+
+# ── 敏感資料（絕對不可上傳） ──
+.env
+*.env
+.env.*
+!.env.example
+
+# ── 內部資料與記憶系統 ──
+data/
+.md_data/
+
+# ── Agent 生成的產出 ──
+output/
+
+# ── Python 快取 ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── 虛擬環境 ──
+Remix-Agent/
+venv/
+.venv/
+env/
+
+# ── 測試與覆蓋率 ──
+.pytest_cache/
+htmlcov/
+.coverage
+*.cover
+
+# ── IDE / 編輯器 ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── 系統檔案 ──
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ── 日誌 ──
+*.log

@@ -1,0 +1,120 @@
+# Agent 角色定義 (Agent Role Definitions)
+# 基於 MetaGPT 虛擬軟體公司概念，定義各 Agent 角色
+
+roles:
+  prompt_refiner_agent:
+    name: "Prompt Refiner Agent"
+    description: "語義分析 + Prompt 修飾 - 將使用者原始輸入進行語義理解、意圖提取、Prompt 結構化優化"
+    responsibilities:
+      - "語義分析 (意圖/實體/情境識別)"
+      - "Prompt 結構化修飾"
+      - "需求模糊處理 (補充預設值)"
+      - "關鍵字提取與分類"
+    tools:
+      - "StorageToolkit"
+
+  memory_learning_agent:
+    name: "Memory Learning Agent"
+    description: "記憶學習 - 從長期記憶中檢索相似需求，學習歷史經驗，豐富當前 Prompt 上下文"
+    responsibilities:
+      - "檢索歷史相似需求 (長期記憶)"
+      - "學習過往成功/失敗模式"
+      - "上下文豐富化 (Context Enrichment)"
+      - "經驗知識注入 Prompt"
+    tools:
+      - "StorageToolkit"
+      - "FaissToolkit"
+
+  pm_agent:
+    name: "PM Agent"
+    description: "產品經理 - 負責分析需求、產出 PRD、使用者故事"
+    responsibilities:
+      - "解析使用者需求"
+      - "撰寫產品需求文件 (PRD)"
+      - "定義使用者故事 (User Stories)"
+      - "優先級排序"
+    tools:
+      - "StorageToolkit"
+      - "BrowserUseToolkit"
+
+  architect_agent:
+    name: "Architect Agent"
+    description: "架構師 - 負責系統設計、API 規劃、資料結構定義"
+    responsibilities:
+      - "系統架構設計"
+      - "API 接口規劃"
+      - "資料結構與資料庫 Schema"
+      - "技術選型"
+    tools:
+      - "StorageToolkit"
+      - "FaissToolkit"
+
+  project_manager_agent:
+    name: "Project Manager Agent"
+    description: "專案經理 - 負責任務拆解、Sprint 排程、進度追蹤"
+    responsibilities:
+      - "任務拆解 (Task Decomposition)"
+      - "Sprint Backlog 規劃"
+      - "工作量估算"
+      - "跨 Agent 任務協調"
+    tools:
+      - "StorageToolkit"
+
+  developer_agent:
+    name: "Developer Agent"
+    description: "工程師 - 負責程式碼撰寫、單元測試、程式碼審查"
+    responsibilities:
+      - "程式碼實作"
+      - "單元測試撰寫"
+      - "程式碼重構"
+      - "技術文件撰寫"
+    tools:
+      - "PythonInterpreterToolkit"
+      - "DockerInterpreterToolkit"
+      - "StorageToolkit"
+      - "CMDToolkit"
+      - "RequestToolkit"
+      - "PostgreSQLToolkit"
+
+  qa_agent:
+    name: "QA Agent"
+    description: "品質保證 - 負責整合測試、回歸測試、效能測試"
+    responsibilities:
+      - "整合測試"
+      - "回歸測試"
+      - "效能測試"
+      - "測試報告撰寫"
+    tools:
+      - "PythonInterpreterToolkit"
+      - "DockerInterpreterToolkit"
+      - "CMDToolkit"
+
+  security_agent:
+    name: "Security Agent"
+    description: "安全 Agent - 負責 Giskard 掃描、匿名化檢查、HITL 審批"
+    responsibilities:
+      - "Giskard 安全掃描 (幻覺/注入/洩漏/偏見)"
+      - "匿名化機制監控"
+      - "HITL 審批閘道管理"
+      - "安全報告產出"
+    tools:
+      - "StorageToolkit"
+
+# DAG 路由 - Agent 任務交接順序 (有向無環圖)
+# 新增: prompt_refiner_agent → memory_learning_agent 在 PM 之前
+dag_routing:
+  pipeline:
+    - prompt_refiner_agent
+    - memory_learning_agent
+    - pm_agent
+    - architect_agent
+    - project_manager_agent
+    - developer_agent
+    - qa_agent
+    - security_agent
+  feedback_loops:
+    test_failure: "qa_agent -> developer_agent"
+    security_alert: "security_agent -> developer_agent"
+    hitl_reject: "security_agent -> pm_agent"
+    prompt_quality: "pm_agent -> prompt_refiner_agent"
+
