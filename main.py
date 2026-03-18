@@ -1,6 +1,6 @@
 """
 主程式入口 (Main Entry Point)
-全自動軟體工程師系統 v2
+半自動軟體工程師系統 v2
 
 使用方式：
     python main.py "你的需求描述"
@@ -30,8 +30,8 @@ console = Console()
 
 def print_banner():
     console.print(Panel(
-        "[bold cyan]🤖 全自動軟體工程師 v2[/bold cyan]\n"
-        "[dim]Architecture: Grok4.2 | 輸入需求，系統全自動完成[/dim]",
+        "[bold cyan]🤖 半自動軟體工程師 v2[/bold cyan]\n"
+        "[dim]Architecture: Grok4.2 | 輸入需求，系統半自動完成[/dim]",
         border_style="cyan", padding=(0, 2)
     ))
 

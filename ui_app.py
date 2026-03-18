@@ -1,5 +1,5 @@
 """
-Streamlit Web UI — 全自動軟體工程師 v2
+Streamlit Web UI — 半自動軟體工程師 v2
 
 三框架整合版：
   - EvoAgentX（自我演進迴圈 + Prompt 優化 + 記憶學習）
@@ -31,7 +31,7 @@ if project_root not in sys.path:
 import streamlit as st
 
 st.set_page_config(
-    page_title="全自動軟體工程師 v2",
+    page_title="半自動軟體工程師 v2",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -249,7 +249,7 @@ with st.sidebar:
     target_score = st.slider("目標分數", 0.5, 1.0, 0.85, 0.05, help="達到此分數即停止演進")
     
     st.caption(f"🤖 當前模型: `{selected_model}`")
-    st.caption("全自動軟體工程師 v2 — 三框架整合")
+    st.caption("半自動軟體工程師 v2 — 三框架整合")
     
     # ── Token 使用量 ──
     st.markdown("### 📊 Token 使用量")
@@ -267,7 +267,7 @@ with st.sidebar:
 # ══════════════════════════════════════════
 st.markdown("""
 <div class="main-header">
-    <h1>🤖 全自動軟體工程師 v2</h1>
+    <h1>🤖 半自動軟體工程師 v2</h1>
     <p>EvoAgentX 自我演進 → CrewAI 3 Crew 協作 → SWE-Agent 沙盒除錯 → 完整交付</p>
 </div>
 """, unsafe_allow_html=True)

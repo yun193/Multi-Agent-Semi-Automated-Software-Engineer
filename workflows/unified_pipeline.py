@@ -1,6 +1,6 @@
 """
 統一流水線 (Unified Pipeline)
-全自動軟體工程師系統 v2
+半自動軟體工程師系統 v2
 
 三框架整合架構：
   外層：EvoAgentX（Prompt 優化 + 記憶學習 + 自我演進迴圈）
@@ -39,7 +39,7 @@ class UnifiedPipeline:
     def run(self, requirement: str, log_callback: Optional[Callable] = None,
             max_evo_iterations: int = 3, target_score: float = 0.85) -> dict:
         """
-        執行全自動軟體工程流水線。
+        執行半自動軟體工程流水線。
         
         Args:
             requirement: 使用者需求（一行描述）

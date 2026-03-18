@@ -1,6 +1,6 @@
 """
 具體角色 Agent 實作 — 真正呼叫 Gemini API
-全自動軟體工程師系統 v2
+半自動軟體工程師系統 v2
 
 每個 Agent 透過 self.llm 呼叫 Gemini API 進行推論。
 """

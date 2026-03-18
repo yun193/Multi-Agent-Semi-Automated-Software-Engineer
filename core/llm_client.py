@@ -1,6 +1,6 @@
 """
 LLM 客戶端 (Gemini API)
-全自動軟體工程師系統 v2
+半自動軟體工程師系統 v2
 
 使用 Google Gemini API (google.genai) 進行推論。
 環境變數：GEMINI_API_KEY

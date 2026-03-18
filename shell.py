@@ -1,6 +1,6 @@
 """
 互動式 Shell
-全自動軟體工程師系統 v2
+半自動軟體工程師系統 v2
 
 使用方式：
     python shell.py
@@ -28,7 +28,7 @@ console = Console()
 
 def print_banner():
     console.print(Panel(
-        "[bold cyan]🤖 全自動軟體工程師 v2[/bold cyan]\n"
+        "[bold cyan]🤖 半自動軟體工程師 v2[/bold cyan]\n"
         "[dim]輸入需求即可開始，系統自動完成所有階段[/dim]\n"
         "[dim]輸入 [bold]help[/bold] 查看說明[/dim]",
         border_style="cyan", padding=(0, 2)

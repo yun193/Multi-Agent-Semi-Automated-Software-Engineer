@@ -71,7 +71,7 @@ class MetaGPTPipeline:
         """
         console.print(Panel(
             f"[bold white]{requirement}[/bold white]",
-            title="🚀 全自動軟體工程師 — 流程啟動",
+            title="🚀 半自動軟體工程師 — 流程啟動",
             border_style="bright_cyan",
             padding=(1, 2)
         ))
